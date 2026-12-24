@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Küp Adası</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:'Pixelify Sans',monospace;color:#fff;background:#7ec4e8}
+canvas{display:block;image-rendering:pixelated}
+#lobby{position:fixed;inset:0;display:grid;place-content:center;gap:10px;width:100%;justify-items:center;background:#24452f;overflow:auto}
+h1{font-size:56px;margin:0;text-shadow:5px 5px #000}
+input,button{font:inherit;font-size:18px;padding:10px 14px;width:300px;border:4px solid #000}
+button{background:#f2b632;cursor:pointer;box-shadow:inset -4px -4px #a97612}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:2px 2px #000;font-size:20px}
+#hud div{position:absolute}#top{top:10px;left:10px}#bot{bottom:14px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#msg{top:28%;width:100%;text-align:center;font-size:28px}#cross{left:50%;top:50%;transform:translate(-50%,-50%)}
+#again{pointer-events:auto;position:absolute;left:50%;top:55%;transform:translateX(-50%)}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="lobby"><h1>Küp Adası</h1>
+<input id="name" placeholder="Oyuncu adın" maxlength="14">
+<button id="host">Oda kur (çok oyunculu)</button>
+<input id="code" placeholder="Oda kodu" maxlength="5">
+<button id="join">Odaya katıl</button>
+<button id="solo">Botlara karşı oyna</button>
+<input id="bots" type="number" min="0" max="30" value="15" title="Bot sayısı">
+<small>Üstteki kutu: bot sayısı</small>
+<div id="info"></div><button id="start" hidden>Maçı başlat</button></div>
+<div id="hud" hidden><div id="top"></div><div id="cross">+</div><div id="msg"></div><div id="bot"></div><button id="again" hidden>Lobiye dön</button></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
