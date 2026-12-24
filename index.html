@@ -13,6 +13,10 @@ button{background:#f2b632;cursor:pointer;box-shadow:inset -4px -4px #a97612}
 #msg{top:28%;width:100%;text-align:center;font-size:28px}#cross{left:50%;top:50%;transform:translate(-50%,-50%)}
 #again{pointer-events:auto;position:absolute;left:50%;top:55%;transform:translateX(-50%)}
 [hidden]{display:none!important}
+#hud .bar{position:static;width:260px;height:12px;border:3px solid #000;margin:4px auto;background:#0006}
+.bar i{display:block;height:100%;background:#e63946;transition:width .25s}#st{background:#f2b632}
+#hud #hurt{inset:0;box-shadow:inset 0 0 120px 40px #c00;opacity:0}
+#hud #scope{inset:0;background:linear-gradient(#000,#000) center/100% 2px no-repeat,linear-gradient(#000,#000) center/2px 100% no-repeat,radial-gradient(circle,transparent 38vmin,#000 38.5vmin)}
 </style></head><body>
 <div id="lobby"><h1>Küp Adası</h1>
 <input id="name" placeholder="Oyuncu adın" maxlength="14">
@@ -23,7 +27,7 @@ button{background:#f2b632;cursor:pointer;box-shadow:inset -4px -4px #a97612}
 <input id="bots" type="number" min="0" max="30" value="15" title="Bot sayısı">
 <small>Üstteki kutu: bot sayısı</small>
 <div id="info"></div><button id="start" hidden>Maçı başlat</button></div>
-<div id="hud" hidden><div id="top"></div><div id="cross">+</div><div id="msg"></div><div id="bot"></div><button id="again" hidden>Lobiye dön</button></div>
+<div id="hud" hidden><div id="hurt"></div><div id="scope" hidden></div><div id="top"></div><div id="cross">+</div><div id="msg"></div><div id="bot"></div><div style="left:14px;bottom:100px"><div class="bar"><i id="hp"></i></div><div class="bar"><i id="st"></i></div></div><button id="again" hidden>Lobiye dön</button></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script type="module" src="game.js"></script>
 </body></html>
