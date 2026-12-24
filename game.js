@@ -200,8 +200,7 @@ function onMsg(m){
   if(m.t==='loot') takeLoot(m.i);
   if(m.t==='nade') nades.push({id:m.id,p:V(...m.p),v:V(...m.v),t:2.5,m:box(.3,.3,.3,0x2e4a2e,...m.p)});
   if(m.t==='shot'){ tracer(V(...m.a),V(...m.b));
-    if(m.g>=0){ const mine=m.id===myId, d=mine?0:cam.position.distanceTo(V(...m.a)); SFX.shot(m.g,m.a,d);
-      if(!mine&&d<250){ dirT=1.5; dirX=m.a[0]; dirZ=m.a[2]; } } }
+    if(m.g>=0){ const mine=m.id===myId, d=mine?0:cam.position.distanceTo(V(...m.a)); SFX.shot(m.g,m.a,d); } }
   if(m.t==='dead' && e && e.alive){ SFX.play('die',[e.x,e.y+1,e.z]); e.alive=false; e.hp=0; FX.burst(V(e.x,e.y+1.2,e.z),0xc1121f,30,7,.2); FX.feed(m.by&&names_(m.by)?`${names_(m.by)} ➜ ${e.name}`:`${e.name} elendi`); if(m.by===myId&&m.id!==myId) SFX.play('kill'); e.air=false; e.y=H(e.x,e.z); if(m.by===myId) kills++; cars.forEach(c=>{ if(c.driver===m.id) c.driver=null; }); }
 }
 const names_=id=>ents[id]?.name;
@@ -265,7 +264,7 @@ function shoot(){
 }
 function reload(){ const w=inv.guns[inv.cur]; if(w&&w.res&&w.mag<GUNS[w.g][3]&&!reloading){ reloading=1.8; SFX.play('reload'); } }
 
-let ads=0, kick=0, flash=0, bob=0, vy=0, stamina=100, tired=false, birdT=3, wasOut=false, shake=0, beatT=0, dirT=0, dirX=0, dirZ=0;
+let ads=0, kick=0, flash=0, bob=0, vy=0, stamina=100, tired=false, birdT=3, wasOut=false, shake=0, beatT=0;
 const view=new THREE.Group(); cam.add(view); scene.add(cam); let viewG=-2;
 const muzzle=box(.14,.14,.14,0xffe066,0,0,0,cam); muzzle.visible=false;
 
@@ -441,13 +440,11 @@ function sounds(dt){
   SFX.listen(cam.position,cam.getWorldDirection(V()));
   cars.forEach((c,i)=>{ const p=c.m.position, v=Math.hypot(p.x-c.px,p.z-c.pz)/Math.max(dt,.001); c.px=p.x; c.pz=p.z;
     const fwd=c===cars[me.car]?Math.sign(speed):1; c.wheels.forEach(w=>w.rotation.x-=fwd*Math.min(v,30)*dt/.58);
-    SFX.loop('car'+i,'car',c.driver?.12:0,45+Math.min(v,30)*4,[p.x,p.y+1,p.z]); });
-  SFX.loop('plane','plane',plane.visible?.35:0,75,plane.position.toArray());
+    SFX.loop('car'+i,'car',c.driver?.07:0,45+Math.min(v,30)*4,[p.x,p.y+1,p.z]); });
+  SFX.loop('plane','plane',plane.visible?.16:0,75,plane.position.toArray());
   SFX.loop('wind','wind',me.alive&&me.air&&me.onPlane===false?(me.chuting?.12:.45):0,0);
   if((birdT-=dt)<0){ birdT=4+Math.random()*8; SFX.play('bird',[me.x+Math.random()*60-30,me.y+8,me.z+Math.random()*60-30]); }
   const outside=me.alive&&!me.air&&Math.hypot(me.x,me.z)>zoneR(); if(outside&&!wasOut) SFX.play('zone'); wasOut=outside;
-  dirT=Math.max(0,dirT-dt); $('dir').style.opacity=Math.min(1,dirT);
-  $('dir').style.transform=`rotate(${yaw-Math.atan2(-(dirX-me.x),-(dirZ-me.z))}rad)`;
 }
 function drawHud(){
   const alive=Object.values(ents).filter(e=>e.alive);
