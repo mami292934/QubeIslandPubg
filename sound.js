@@ -31,7 +31,8 @@ export function shot(g,pos,dist){
   if(!ctx) return;
   const [vol,dur,cut,low]=[[.7,.18,3500,190],[.6,.12,4500,230],[.9,.25,3000,150],[1.2,.45,1800,90],[1.4,.8,2500,70]][g];
   const delay=Math.min(1,dist/340), c=Math.max(350,cut/(1+dist/70)); // uzak ses geç ve boğuk gelir
-  noise(vol,dur,c,pos,25,delay); tone(low,40,vol*.6,dur*.6,'triangle',pos,delay,25);
+  noise(vol,dur,c,pos,25,delay); noise(vol*.7,.03,9000,pos,25,delay); noise(vol*.18,dur*3,600,pos,25,delay+.12); // çıtırtı + yankı
+   tone(low,40,vol*.6,dur*.6,'triangle',pos,delay,25);
 }
 export function play(name,pos){
   if(!ctx) return; const two=(a,b,v=.2)=>{ tone(a,a,v,.09,'square',pos); tone(b,b,v,.12,'square',pos,.09); };
@@ -45,7 +46,9 @@ export function play(name,pos){
     door:()=>noise(.5,.12,300,pos), zone:()=>two(880,660,.25), bird:()=>{ for(let i=0;i<3;i++) tone(2200+Math.random()*900,3400,.05,.09,'sine',pos,i*.13); },
     win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,f,.2,.25,'square',null,i*.18)),
     lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,f,.2,.3,'triangle',null,i*.22)),
-    click:()=>tone(700,500,.1,.05) })[name]?.();
+    click:()=>tone(700,500,.1,.05),
+    head:()=>tone(2400,1800,.25,.12,'triangle'), kill:()=>two(880,1320,.18), beat:()=>{ tone(70,45,.5,.1,'sine'); tone(65,40,.4,.1,'sine',null,.18); },
+    boom:()=>{ noise(1.8,1.2,900,pos,30); noise(1,.15,6000,pos,30); tone(90,25,1.5,.9,'sine',pos,0,30); } })[name]?.();
 }
 // sürekli sesler: araba motoru, uçak, rüzgar
 const loops={};
