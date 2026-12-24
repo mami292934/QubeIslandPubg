@@ -10,7 +10,7 @@ Küp grafikli, tarayıcıda oynanan hayatta kalma (battle royale) oyunu.
 
 ## Kontroller
 WASD yürü, Shift koş, F uçaktan atla, sol tık ateş, sağ tık nişan, R şarjör, E al/arabaya bin/in,
-1-2 / fare tekerleği silah, G el bombası, H sağlık kiti, J enerji içeceği, V kamera, C eğil, Boşluk zıpla. Kafadan vuruş 2 kat hasar.
+1-2 / fare tekerleği silah, G el bombası, H sağlık kiti, J enerji içeceği, V kamera, C eğil, Boşluk zıpla. M büyük harita, B oto/tekli atış. Kafadan vuruş 2 kat hasar.
 
 ## Çok oyunculu
 Bir kişi "Oda kur" der, kodu paylaşır, diğerleri "Odaya katıl" der. Bağlantı PeerJS (WebRTC) ile
