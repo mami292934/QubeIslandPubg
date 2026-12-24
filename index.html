@@ -31,6 +31,7 @@ h1{color:#fff;letter-spacing:4px;text-shadow:none;border-bottom:5px solid #f2b63
 #hud #top{left:auto;right:16px;background:#0008;padding:4px 12px}
 #hud #slots{right:16px;bottom:250px;text-align:right}#slots p{margin:4px 0;background:#0007;padding:4px 10px}
 #hud #zinfo{right:16px;bottom:222px;font-size:16px}
+#hud #dir{left:50%;top:50%;width:240px;height:240px;margin:-120px;border-radius:50%;border:8px solid transparent;border-top-color:#e22;opacity:0}
 </style></head><body>
 <div id="lobby"><h1>Küp Adası</h1>
 <input id="name" placeholder="Oyuncu adın" maxlength="14">
@@ -38,10 +39,10 @@ h1{color:#fff;letter-spacing:4px;text-shadow:none;border-bottom:5px solid #f2b63
 <input id="code" placeholder="Oda kodu" maxlength="5">
 <button id="join">Odaya katıl</button>
 <button id="solo">Botlara karşı oyna</button>
-<input id="bots" type="number" min="0" max="30" value="15" title="Bot sayısı">
-<small>Üstteki kutu: bot sayısı</small>
+<input id="bots" type="number" min="0" max="60" value="30" title="Bot sayısı">
+<small>Üstteki kutu: bot sayısı<br>Z yüzüstü · C eğil · Q sis · G bomba · M harita · B atış modu · V kamera</small>
 <div id="info"></div><button id="start" hidden>Maçı başlat</button></div>
-<div id="hud" hidden><div id="hurt"></div><div id="scope" hidden></div><div id="top"></div><div id="cross">+</div><div id="msg"></div><div id="bot"></div><div class="hpbox"><div class="bar thin"><i id="st"></i></div><div class="bar thin"><i id="bo"></i></div><div class="bar"><i id="hp"></i></div></div><div id="slots"></div><div id="zinfo"></div><button id="again" hidden>Lobiye dön</button></div>
+<div id="hud" hidden><div id="hurt"></div><div id="dir"></div><div id="scope" hidden></div><div id="top"></div><div id="cross">+</div><div id="msg"></div><div id="bot"></div><div class="hpbox"><div class="bar thin"><i id="st"></i></div><div class="bar thin"><i id="bo"></i></div><div class="bar"><i id="hp"></i></div></div><div id="slots"></div><div id="zinfo"></div><button id="again" hidden>Lobiye dön</button></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script type="module" src="game.js"></script>
 </body></html>

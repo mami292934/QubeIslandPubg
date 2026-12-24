@@ -28,7 +28,7 @@ export function update(dt){
     o.position.set(p.x,p.y,p.z); o.scale.setScalar(p.t>0?p.s:0); o.updateMatrix(); parts.setMatrixAt(k,o.matrix); if(p.t<=0) P[k]=null; });
   parts.instanceMatrix.needsUpdate=true; markT-=dt; mark.style.opacity=markT>0?1:0;
 }
-export function minimap(me,yaw,Z,houses,big,red,drop){
+export function minimap(me,yaw,Z,houses,big,red,drop,towns){
   if(big!==wasBig) map.style.cssText=(wasBig=big)?large:small;
   const s=180/800, X=v=>90+v*s;
   const ring=(c,color,fill)=>{ g.beginPath(); g.arc(X(c.x),X(c.z),c.r*s,0,7); if(fill){ g.fillStyle=color; g.fill(); } else { g.strokeStyle=color; g.lineWidth=1.5; g.stroke(); } };
@@ -37,6 +37,7 @@ export function minimap(me,yaw,Z,houses,big,red,drop){
   if(red) ring(red,'#f335',true); ring(Z,'#3b7bff'); ring(Z.n,'#fff');
   if(Math.hypot(me.x-Z.n.x,me.z-Z.n.z)>Z.n.r){ g.strokeStyle='#fff8'; g.beginPath(); g.moveTo(X(me.x),X(me.z)); g.lineTo(X(Z.n.x),X(Z.n.z)); g.stroke(); }
   if(drop){ g.fillStyle='#e22'; g.fillRect(X(drop.x)-3,X(drop.z)-3,6,6); }
+  if(big){ g.fillStyle='#fff'; g.font='bold 6px sans-serif'; g.textAlign='center'; towns.forEach(t=>g.fillText(t[0],X(t[1]),X(t[2])-10)); }
   g.save(); g.translate(X(me.x),X(me.z)); g.rotate(-yaw); g.fillStyle='#ffd21f';
   g.beginPath(); g.moveTo(0,-7); g.lineTo(4,5); g.lineTo(-4,5); g.fill(); g.restore();
 }
